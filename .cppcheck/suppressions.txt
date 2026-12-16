@@ -1,7 +1,10 @@
-unknownMacro:
-unusedStructMember:
-ctuOneDefinitionRuleViolation:
-missingOverride:./examples/aop/*
-missingOverride:./tutorial/aop/*
-functionStatic:./tutorial/*
+# Список подавлений ложных предупреждений cppcheck относительно корня проекта.
 
+# Для конкретной строки:
+# unusedFunction:./daemon/demod.cpp:1
+
+# Для всего файла:
+# unusedFunction:./daemon/demod.cpp
+
+# Для всего проекта:
+# unusedFunction:
