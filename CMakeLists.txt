@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.10)
 
 project(faslib LANGUAGES CXX
-               VERSION "0.9.11"
+               VERSION "0.9.12"
                HOMEPAGE_URL https://faslib.com/)
 
 include(cmake/ci.cmake)
