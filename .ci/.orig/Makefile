@@ -12,6 +12,7 @@ help:
 	@echo "	make debug"
 	@echo "	make paranoid"
 	@echo "	make paranoid-tests"
+	@echo "	make tag"
 	@echo "	make coverage"
 	@echo "	make coverage-report"
 	@echo "	make init"
@@ -74,6 +75,8 @@ paranoid-tests: runup
 	${CMAKE} --build ./build -- $(or ${ARGS},-j$$(nproc))
 	cd build && ctest --output-on-failure
 	./external/cmake-ci/scripts/after_make.sh
+tag:
+	./external/cmake-ci/scripts/bump-tag.sh $(or ${PART},patch)
 debug: runup
 	cd build && ${CMAKE} .. -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE="Debug" -DEXTRA_WARNINGS=ON -DWCI_FETCH_LIBS=ON
 	${CMAKE} --build ./build -- $(or ${ARGS},-j$$(nproc))
